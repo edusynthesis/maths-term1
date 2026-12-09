@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1st Term Assessment</title>
+<link rel="icon" href="logo.png">
+<meta name="description" content="Timeless Discovery School, Year 5 Mathematics: 1st Term Assessment.">
+<meta property="og:title" content="1st Term Assessment">
+<meta property="og:description" content="Timeless Discovery School, Year 5 Mathematics">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://edusynthesis.github.io/maths-term1/">
+<meta property="og:image" content="https://edusynthesis.github.io/maths-term1/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 9 to 10 year olds: friendly, clear, calm enough for an exam
+   IDEA a printed exam booklet with an answer sheet of bubbles beside it
+   PICTURE the live question card with big bubble answers, and the 40-bubble answer sheet as the map of the test
+   COLOUR white ground, royal blue header field, coral accent for flags and the timer, green and red only for marking
+   TYPE Lexend for everything, weights for contrast
+   LAYOUT laptop: question card left, answer sheet right; phone: timer bar, question, answers, then the sheet */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1530);--ink:light-dark(#111a3a,#eef1ff);--mute:light-dark(#566086,#aab3d8);--blue:#0083c7;--blue2:light-dark(#e3f3fc,#0f2b44);--line:light-dark(#cfd7f3,#2d376a);--coral:#d46d0b;--ok:light-dark(#0c8a4b,#3fd28b);--okbg:light-dark(#e3f7ec,#123a2a);--bad:light-dark(#c62828,#ff7b7b);--badbg:light-dark(#fde7e7,#40191d);--card:light-dark(#ffffff,#151d40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.top{background:var(--blue);color:#fff}
+header.top p{margin:0}
+.brand{display:flex;align-items:center;gap:clamp(14px,2.5vw,28px)}
+.logo{flex:none;width:clamp(84px,12vw,132px);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 4px #fff}
+.logo.md{width:64px;box-shadow:0 0 0 3px #fff}
+.logo.sm{width:34px;box-shadow:0 0 0 2px #fff}
+.school{font-family:Fredoka,Lexend,system-ui,sans-serif;font-weight:700;font-size:clamp(32px,5.6vw,60px);line-height:1;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+.school.s2{font-size:clamp(22px,3vw,30px);margin:0 0 2px}
+.sub{font-size:clamp(19px,2.4vw,24px);font-weight:600;margin:0 0 4px!important}
+.sub2{font-size:16px;opacity:.92}
+.brand.mini{margin-bottom:22px}
+.bname{font-family:Fredoka,Lexend,sans-serif;font-weight:700;font-size:18px;white-space:nowrap}
+.hide{display:none!important}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px)}
+.start{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.start h2,.rep h2{font-size:24px;margin:0 0 14px;line-height:1.2}
+label{display:block;font-weight:500;margin:14px 0 6px}
+input[type=text],select{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:17px}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.btn{min-height:48px;padding:10px 22px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pri:hover{filter:brightness(1.1)}
+.btn.warn{background:var(--coral);border-color:var(--coral);color:#fff}
+.err{color:var(--bad);font-size:15px;min-height:1.4em;margin:8px 0 0}
+.rules{margin:0;padding-left:1.2em}
+.rules li{margin:6px 0}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--blue2);font-size:14px;font-weight:500}
+/* test */
+.bar{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.who{font-weight:500;flex:1 1 180px;opacity:.95}
+.prog{font-size:15px;opacity:.95;white-space:nowrap}
+.timer{font-weight:700;font-variant-numeric:tabular-nums;background:#fff;color:#111a3a;border-radius:10px;padding:4px 12px;white-space:nowrap}
+.timer.low{background:var(--coral);color:#fff}
+.test{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.qnum{font-weight:700;font-size:18px}
+.stem{font-size:clamp(20px,2.4vw,24px);line-height:1.45;margin:4px 0 22px;font-weight:500}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:16px;width:100%;text-align:left;min-height:60px;padding:10px 16px;border:2px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;font-size:19px}
+.opt:hover{border-color:var(--blue)}
+.bub{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;font-weight:700;font-size:16px;color:var(--blue)}
+.opt.sel{border-color:var(--blue);background:var(--blue2)}
+.opt.sel .bub{background:var(--blue);color:#fff}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.nav .sp{flex:1}
+.flag.on{background:var(--coral);border-color:var(--coral);color:#fff}
+.sheet h3{margin:0 0 4px;font-size:18px}
+.sheet .key{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin-bottom:12px}
+.sheet .key i{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--blue);vertical-align:-1px;margin-right:4px}
+.sec{font-size:13px;color:var(--mute);margin:10px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.cell{aspect-ratio:1;min-height:32px;border-radius:50%;border:2px solid var(--blue);background:var(--card);font-size:13px;font-weight:600;cursor:pointer;padding:0;color:var(--blue);position:relative}
+.cell.ans{background:var(--blue);color:#fff}
+.cell.cur{outline:3px solid var(--ink);outline-offset:2px}
+.cell.fl::after{content:"";position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:var(--coral);border:2px solid var(--card)}
+.sheet .btn{width:100%;margin-top:18px}
+/* teacher */
+.foot{padding-block:18px;font-size:14px}
+.foot a{color:var(--mute)}
+.th{font-size:clamp(28px,4vw,42px);line-height:1.05;margin:0 0 4px;letter-spacing:-.02em}
+.gate{max-width:440px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px;margin-bottom:6px}
+.tools label{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-weight:600;font-size:13px;color:var(--mute);line-height:1.25}
+th small{font-weight:400}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.lo{color:var(--coral);font-weight:700}
+td.nw{white-space:nowrap}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr:focus-visible{background:var(--blue2)}
+.irow{display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,9em) 3.5em;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.irow:last-child{border-bottom:0}
+.istem{font-size:15px;line-height:1.4}
+.irow small{color:var(--mute);font-size:13px}
+.irow .pc{text-align:right;font-variant-numeric:tabular-nums}
+.savebar{font-weight:500;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:600px){.irow{grid-template-columns:2.5em minmax(0,1fr) 3em}.irow .track{grid-column:2/-1;grid-row:2}}
+/* fractions */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 2px;font-size:.9em}
+.fr b{font-weight:inherit;padding:0 3px}
+.fr b:first-child{border-bottom:2px solid currentColor}
+.mx{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,14,40,.55);display:grid;place-items:center;padding:16px;z-index:20}
+.modal .panel{max-width:460px;width:100%}
+.modal h3{margin:0 0 8px;font-size:22px}
+.modal .nav{justify-content:flex-end}
+/* report */
+.rhero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.ring{width:clamp(150px,22vw,200px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.22) 0);position:relative}
+.ring::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--blue)}
+.ring div{position:relative;text-align:center;line-height:1.05}
+.ring strong{display:block;font-size:clamp(40px,6vw,58px);font-weight:700}
+.ring span{font-size:16px;opacity:.9}
+.rhero h2{font-size:clamp(28px,4vw,42px);line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin-top:16px}
+.facts div{background:rgba(255,255,255,.13);border-radius:12px;padding:8px 12px}
+.facts small{display:block;opacity:.85;font-size:13px}
+.facts b{font-size:18px}
+.rep{display:grid;gap:24px}
+.trow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.trow:last-child{border-bottom:0}
+.track{height:18px;border-radius:9px;background:var(--blue2);overflow:hidden}
+.track i{display:block;height:100%;border-radius:9px;background:var(--blue)}
+.track i.w{background:var(--coral)}
+.trow b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.trow small{display:block;color:var(--mute);font-size:13px}
+.note{color:var(--mute);font-size:15px;margin:10px 0 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs .btn{min-height:44px;padding:6px 16px}
+.tabs .btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.rq{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.rq.r{border-left:6px solid var(--ok)}
+.rq.x{border-left:6px solid var(--bad)}
+.rq .stem{font-size:18px;margin:6px 0 10px}
+.rq ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.rq li{padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);font-size:16px}
+.rq li.c{background:var(--okbg);border-color:var(--ok)}
+.rq li.w{background:var(--badbg);border-color:var(--bad)}
+.rq li em{font-style:normal;font-size:13px;font-weight:600;margin-left:6px}
+.ex{margin:10px 0 0;font-size:15px;background:var(--blue2);border-radius:10px;padding:8px 12px}
+.tag{font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px}
+.tag.r{background:var(--okbg);color:var(--ok)}
+.tag.x{background:var(--badbg);color:var(--bad)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:860px){.test{grid-template-columns:minmax(0,1fr)}.start{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bname{display:none}.brand{align-items:flex-start}.rhero{grid-template-columns:minmax(0,1fr);justify-items:start}.trow{grid-template-columns:minmax(0,1fr) 4em}.trow .track{grid-column:1/-1;grid-row:2}.rq ul{grid-template-columns:minmax(0,1fr)}.opt{font-size:17px}.grid{gap:5px}}
+@media(prefers-reduced-motion:no-preference){.opt,.cell{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+
+<header class="top band" id="hdr">
+  <div class="wrap">
+    <div class="brand">
+      <img class="logo" src="logo.png" alt="Timeless Discovery School logo">
+      <div>
+        <h1 class="school">Timeless Discovery School</h1>
+        <p class="sub">Mathematics: 1st Term Assessment</p>
+        <p>Section A, objective questions. Choose the best answer for each question.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- START -->
+<main id="vStart" class="band">
+  <div class="wrap start">
+    <form class="panel" id="fStart" novalidate>
+      <h2>Before you begin</h2>
+      <label for="inName">Full name</label>
+      <input type="text" id="inName" autocomplete="name" placeholder="e.g. Amaka Okafor">
+      <label for="inClass">Class</label>
+      <input type="text" id="inClass" placeholder="Type your class">
+      <p class="err" id="startErr"></p>
+      <p class="note hide" id="kNote" style="margin:0 0 12px">Shared computer: each pupil types their own full name and class. One attempt per name and class.</p>
+      <button class="btn pri" id="bStart" type="submit" style="width:100%" disabled>Start the test</button>
+    </form>
+    <div class="panel">
+      <h2>Instructions</h2>
+      <ol class="rules">
+        <li>There are <b id="iCount">40</b> questions. Each question is worth <b>1 mark</b>.</li>
+        <li>You have <b id="iTime">45 minutes</b>. The test submits itself when the time is up.</li>
+        <li>Click one answer for each question. You can change it at any time before you submit.</li>
+        <li>Use <b>Flag</b> to mark a question you want to check again. Click a number on the answer sheet to jump to it.</li>
+        <li>Work out your answers on rough paper. Calculators are not allowed.</li>
+        <li>When you have finished, click <b>Submit test</b> to see your report. Your result goes straight to your teacher.</li>
+        <li>You can take this test <b>only once</b>. Type your full name and class exactly as your teacher has them. Once you click Start, the attempt counts, even if you close the page. Only your teacher can allow a retake.</li>
+      </ol>
+    </div>
+  </div>
+</main>
+
+<footer class="band foot" id="foot"><div class="wrap"><a href="#teacher">Teacher page</a></div></footer>
+
+<!-- TEACHER -->
+<div id="vTeach" class="hide">
+  <section class="band" style="background:var(--blue);color:#fff">
+    <div class="wrap">
+      <div class="brand mini"><img class="logo md" src="logo.png" alt="Timeless Discovery School logo"><div><div class="school s2">Timeless Discovery School</div><div class="sub2">Mathematics: 1st Term Assessment, Section A</div></div></div>
+      <h2 class="th">Teacher results</h2>
+      <div class="facts" id="tStats"></div>
+    </div>
+  </section>
+  <main class="band">
+    <div class="wrap rep">
+      <form class="panel gate" id="tGate" novalidate>
+        <p id="gMsg" style="margin-top:0"></p>
+        <div id="gForm" class="hide">
+          <label for="gPin">Teacher PIN</label>
+          <input type="password" id="gPin" autocomplete="current-password">
+          <div id="gPin2Row"><label for="gPin2">Type the PIN again</label><input type="password" id="gPin2" autocomplete="new-password"></div>
+          <p class="err" id="gErr"></p>
+          <button class="btn pri" id="gBtn" type="submit">Open results</button>
+        </div>
+      </form>
+      <div id="tBody" class="hide rep">
+        <section class="panel">
+          <div class="tools">
+            <div><label for="fCls">Class</label><select id="fCls"><option value="">All classes</option></select></div>
+            <div><label for="fName">Find a pupil</label><input type="text" id="fName" placeholder="Name"></div>
+            <div><label for="fSort">Sort by</label><select id="fSort"><option value="new">Latest first</option><option value="name">Name A to Z</option><option value="hi">Highest score</option><option value="lo">Lowest score</option></select></div>
+          </div>
+          <p class="note" id="tStatus"></p>
+          <div class="scroll" id="tTable"></div>
+          <p class="note">Click a pupil to open their full report. Topic scores under half are shown in coral.</p>
+          <div class="acts" style="margin-top:14px">
+            <button class="btn pri" id="bCsv" type="button">Download results (CSV)</button>
+            <button class="btn" id="bPdfAll" type="button">Download all reports (PDF)</button>
+            <button class="btn" id="bCsvCopy" type="button">Copy for spreadsheet</button>
+            <button class="btn" id="bExit" type="button">Lock teacher page</button>
+            <span class="note" id="csvMsg" style="margin:0;align-self:center"></span>
+          </div>
+        </section>
+        <section class="panel hide" id="tLiveP">
+          <h2>Taking the test now</h2>
+          <p class="note" style="margin:0 0 10px">These pupils have started but not submitted. If a pupil got stuck or started by mistake, click <b>Let them restart</b>.</p>
+          <div id="tLive"></div>
+        </section>
+        <section class="panel hide" id="tArchP">
+          <h2>Earlier attempts</h2>
+          <p class="note" style="margin:0 0 10px">Attempts set aside when you allowed a retake. Click one to open its report.</p>
+          <div id="tArch"></div>
+        </section>
+        <section class="panel">
+          <h2>Average by topic</h2>
+          <p class="note" style="margin:0 0 10px">Topics covered (shown to teachers only; pupils see topic scores only in their report after submitting):</p>
+          <div class="topics" id="tBlue" style="margin:0 0 14px"></div>
+          <div id="tTopics"></div>
+        </section>
+        <section class="panel">
+          <h2>Question analysis</h2>
+          <p class="note" id="tHard" style="margin:0 0 10px"></p>
+          <div id="tItems"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- TEST -->
+<div id="vTest" class="hide">
+  <div class="bar"><div class="wrap">
+    <img class="logo sm" src="logo.png" alt=""><span class="bname">Timeless Discovery School</span>
+    <span class="who" id="tWho"></span>
+    <span class="prog" id="tProg"></span>
+    <span class="timer" id="tTimer" aria-live="off"></span>
+  </div></div>
+  <main class="band">
+    <div class="wrap test">
+      <section class="panel" aria-live="polite">
+        <div class="qhead"><span class="qnum" id="qNum"></span></div>
+        <div class="stem" id="qStem"></div>
+        <div class="opts" id="qOpts"></div>
+        <div class="nav">
+          <button class="btn" id="bPrev" type="button">Previous</button>
+          <button class="btn flag" id="bFlag" type="button">Flag</button>
+          <span class="sp"></span>
+          <button class="btn pri" id="bNext" type="button">Next</button>
+        </div>
+      </section>
+      <aside class="panel sheet">
+        <h3>Answer sheet</h3>
+        <div class="key"><span><i style="background:var(--blue)"></i>Answered</span><span><i></i>Not answered</span><span><i style="background:var(--coral);border-color:var(--coral)"></i>Flagged</span></div>
+        <div id="sheet"></div>
+        <button class="btn warn" id="bSubmit" type="button">Submit test</button>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<!-- CONFIRM -->
+<div class="modal hide" id="mConfirm" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="panel">
+    <h3 id="mTitle">Submit your test?</h3>
+    <p id="mText"></p>
+    <div class="nav"><button class="btn" id="mBack" type="button">Go back</button><button class="btn warn" id="mGo" type="button">Submit</button></div>
+  </div>
+</div>
+
+<!-- REPORT -->
+<div id="vRep" class="hide">
+  <section class="band" style="background:var(--blue);color:#fff">
+    <div class="wrap brand mini"><img class="logo md" src="logo.png" alt="Timeless Discovery School logo"><div><div class="school s2">Timeless Discovery School</div><div class="sub2">Mathematics: 1st Term Assessment, Section A report</div></div></div>
+    <div class="wrap rhero">
+      <div class="ring" id="rRing"><div><strong id="rScore"></strong><span id="rOut"></span></div></div>
+      <div>
+        <h2 id="rTitle"></h2>
+        <p id="rLine" style="margin:0"></p>
+        <div class="facts" id="rFacts"></div>
+      </div>
+    </div>
+  </section>
+  <main class="band">
+    <div class="wrap rep">
+      <div class="savebar" id="saveRow"><span id="saveMsg"></span> <button class="btn hide" id="bRetry" type="button">Try again</button></div>
+      <section class="panel">
+        <h2>Score by topic</h2>
+        <div id="rTopics"></div>
+        <p class="note" id="rAdvice"></p>
+      </section>
+      <section class="panel">
+        <h2>Question by question</h2>
+        <div class="tabs" id="rTabs">
+          <button class="btn on" data-f="all" type="button">All</button>
+          <button class="btn" data-f="x" type="button">Wrong or blank</button>
+          <button class="btn" data-f="r" type="button">Correct</button>
+        </div>
+        <div id="rList"></div>
+      </section>
+      <section class="acts">
+        <button class="btn hide" id="bBack" type="button">Back to all results</button>
+        <button class="btn pri" id="bCopy" type="button">Copy result summary</button>
+        <button class="btn pri hide" id="bPdf" type="button">Download PDF</button>
+        <button class="btn pri hide" id="bNew" type="button">Next pupil</button>
+        <button class="btn warn hide" id="bDel" type="button">Allow a retake</button>
+        <span class="note" id="copyMsg" style="margin:0;align-self:center"></span>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+{
+/* Teacher settings */
+const API_URL = 'https://script.google.com/macros/s/AKfycbw9Yby815DGxfxGSg0UeTSMCxqCX8IUymi8TmflIg8oxNLMD-rGJjYl7tjmMQ0SugYx/exec';   // from Deploy > New deployment in the Google Sheet's Apps Script
+const TIME_MIN = 60;            // time limit in minutes; set 0 for no timer
+const SHUFFLE_OPTIONS = true;   // mix up A-D order for each pupil
+const SHUFFLE_QUESTIONS = false;// keep questions grouped by topic
+const KEY = 'y5mcq-v1';
+const SCHOOL = 'Timeless Discovery School';
+const newId = () => 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+
+const TOPICS = [
+  {n:'Factors and HCF', a:'listing factor pairs and finding the highest common factor'},
+  {n:'Multiples and LCM', a:'listing multiples and finding the lowest common multiple'},
+  {n:'Fractions', a:'equivalent fractions, common denominators and mixed numbers'},
+  {n:'Decimals', a:'place value when converting and lining up decimal points'},
+  {n:'Percentage, fraction, ratio, decimal', a:'converting between percentages, fractions and decimals, and simplifying ratios'}
+];
+
+/* [a/b] is a fraction, [w a/b] a mixed number */
+const Q = [
+ {t:0,q:'Which list shows <b>all</b> the factors of 18?',o:['1, 2, 3, 6, 9, 18','1, 2, 3, 9, 18','2, 3, 6, 9','1, 3, 6, 18'],a:0,e:'Factor pairs of 18 are 1 × 18, 2 × 9 and 3 × 6, so the factors are 1, 2, 3, 6, 9 and 18.'},
+ {t:0,q:'Which of these numbers is <b>not</b> a factor of 36?',o:['4','6','8','9'],a:2,e:'36 ÷ 8 = 4 remainder 4, so 8 is not a factor. 4 × 9 = 36 and 6 × 6 = 36.'},
+ {t:0,q:'What is the highest common factor (HCF) of 12 and 18?',o:['2','3','6','36'],a:2,e:'Factors of 12: 1, 2, 3, 4, 6, 12. Factors of 18: 1, 2, 3, 6, 9, 18. The biggest one in both lists is 6.'},
+ {t:0,q:'Find the greatest common factor (GCF) of 24 and 40.',o:['4','8','12','120'],a:1,e:'Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24. Factors of 40: 1, 2, 4, 5, 8, 10, 20, 40. The greatest common factor is 8.'},
+ {t:0,q:'How many factors does 20 have?',o:['4','5','6','8'],a:2,e:'The factors of 20 are 1, 2, 4, 5, 10 and 20. That is 6 factors.'},
+ {t:0,q:'Which of these is a prime number?',o:['21','27','29','33'],a:2,e:'29 has only two factors, 1 and 29. 21 = 3 × 7, 27 = 3 × 9 and 33 = 3 × 11.'},
+ {t:0,q:'What is the HCF of 15, 25 and 35?',o:['1','3','5','7'],a:2,e:'5 divides 15, 25 and 35 exactly, and no bigger number divides all three. So the HCF is 5.'},
+ {t:0,q:'Mrs Adeyemi has 16 pencils and 24 rulers. She puts them into packs so that every pack is the same and nothing is left over. What is the greatest number of packs she can make?',o:['4','6','8','48'],a:2,e:'We need the greatest number that divides both 16 and 24. The GCF of 16 and 24 is 8, so she can make 8 packs (2 pencils and 3 rulers each).'},
+
+ {t:1,q:'Which of these numbers is a multiple of 7?',o:['47','54','63','71'],a:2,e:'7 × 9 = 63, so 63 is a multiple of 7. The others are not in the 7 times table.'},
+ {t:1,q:'Which list shows the first four multiples of 6?',o:['6, 12, 18, 24','1, 2, 3, 6','12, 18, 24, 30','6, 12, 16, 24'],a:0,e:'Multiples of 6 are 6 × 1, 6 × 2, 6 × 3, 6 × 4: that is 6, 12, 18, 24. The list 1, 2, 3, 6 shows factors, not multiples.'},
+ {t:1,q:'What is the lowest common multiple (LCM) of 4 and 6?',o:['2','10','12','24'],a:2,e:'Multiples of 4: 4, 8, 12, 16 ... Multiples of 6: 6, 12, 18 ... The first number in both lists is 12.'},
+ {t:1,q:'Find the LCM of 3 and 5.',o:['1','8','15','30'],a:2,e:'Multiples of 5: 5, 10, 15. 15 is also a multiple of 3, so the LCM is 15.'},
+ {t:1,q:'What is the least common multiple of 6 and 8?',o:['12','14','24','48'],a:2,e:'Multiples of 8: 8, 16, 24. 24 is the first one that is also in the 6 times table (6 × 4). 48 is a common multiple but not the least.'},
+ {t:1,q:'Which number is a common multiple of 4 and 9?',o:['13','27','36','45'],a:2,e:'36 = 4 × 9, so it is in both times tables. 27 and 45 are multiples of 9 but not of 4.'},
+ {t:1,q:'What is the LCM of 2, 3 and 4?',o:['6','9','12','24'],a:2,e:'Multiples of 4: 4, 8, 12. 12 is also divisible by 2 and by 3, so the LCM is 12.'},
+ {t:1,q:'Bus A leaves the park every 10 minutes and Bus B leaves every 15 minutes. Both buses leave together at 8:00 a.m. When will they next leave together?',o:['8:15 a.m.','8:25 a.m.','8:30 a.m.','9:00 a.m.'],a:2,e:'The LCM of 10 and 15 is 30, so they leave together again after 30 minutes, at 8:30 a.m.'},
+
+ {t:2,q:'Which fraction is equivalent to [3/4]?',o:['[6/8]','[4/6]','[3/8]','[9/16]'],a:0,e:'Multiply the numerator and denominator by the same number: multiply both by 2. 3 × 2 = 6 and 4 × 2 = 8, so [3/4] = [6/8].'},
+ {t:2,q:'Find the missing number: [2/5] = [?/20]',o:['4','6','8','10'],a:2,e:'5 × 4 = 20, so multiply the numerator by 4 as well: 2 × 4 = 8.'},
+ {t:2,q:'Which shows the fractions in order from smallest to largest?',o:['[3/8], [1/2], [2/3]','[1/2], [2/3], [3/8]','[2/3], [1/2], [3/8]','[1/2], [3/8], [2/3]'],a:0,e:'Use a common denominator of 24: [3/8] = [9/24], [1/2] = [12/24], [2/3] = [16/24]. So the order is [3/8], [1/2], [2/3].'},
+ {t:2,q:'Work out [1/2] + [1/3]',o:['[2/5]','[2/6]','[5/6]','[1/6]'],a:2,e:'Change to sixths: [1/2] = [3/6] and [1/3] = [2/6]. [3/6] + [2/6] = [5/6]. Never add the denominators.'},
+ {t:2,q:'Work out [5/6] − [1/4]',o:['[4/2]','[7/12]','[1/2]','[4/12]'],a:1,e:'The LCM of 6 and 4 is 12. [5/6] = [10/12] and [1/4] = [3/12]. [10/12] − [3/12] = [7/12].'},
+ {t:2,q:'Work out [2/5] × 3',o:['[1 1/5]','[6/15]','[5/8]','[2/15]'],a:0,e:'Multiply the numerator only: [2/5] × 3 = [6/5]. [6/5] = [1 1/5] as a mixed number.'},
+ {t:2,q:'Write [2 3/4] as an improper fraction.',o:['[9/4]','[6/4]','[11/4]','[23/4]'],a:2,e:'Whole number × denominator + numerator: 2 × 4 + 3 = 11. So [2 3/4] = [11/4].'},
+ {t:2,q:'Write [17/5] as a mixed number.',o:['[2 2/5]','[3 1/5]','[3 2/5]','[1 2/5]'],a:2,e:'17 ÷ 5 = 3 remainder 2. So [17/5] = [3 2/5].'},
+
+ {t:3,q:'Write 0.7 as a fraction.',o:['[7/100]','[7/10]','[1/7]','[70/10]'],a:1,e:'The 7 is in the tenths column, so 0.7 = [7/10].'},
+ {t:3,q:'Write 0.25 as a fraction in its simplest form.',o:['[25/10]','[2/5]','[1/4]','[1/25]'],a:2,e:'0.25 = [25/100]. Divide top and bottom by 25 to get [1/4].'},
+ {t:3,q:'Write [3/5] as a decimal.',o:['0.35','0.6','3.5','0.53'],a:1,e:'[3/5] = [6/10] (multiply top and bottom by 2), and [6/10] = 0.6.'},
+ {t:3,q:'Work out 3.45 + 2.7',o:['5.52','6.15','6.52','3.72'],a:1,e:'Line up the decimal points: 3.45 + 2.70 = 6.15.'},
+ {t:3,q:'Work out 8.2 − 3.65',o:['4.55','5.45','4.65','5.65'],a:0,e:'Write 8.2 as 8.20 so both numbers have two decimal places: 8.20 − 3.65 = 4.55.'},
+ {t:3,q:'Work out 2.35 × 10',o:['2.350','23.5','235','0.235'],a:1,e:'Multiplying by 10 moves every digit one place to the left: 2.35 × 10 = 23.5.'},
+ {t:3,q:'Work out 46.8 ÷ 100',o:['4.68','0.468','4680','0.0468'],a:1,e:'Dividing by 100 moves every digit two places to the right: 46.8 ÷ 100 = 0.468.'},
+ {t:3,q:'A bottle holds 1.5 litres of water. How many litres do 4 bottles hold?',o:['4.5 litres','5.4 litres','6 litres','60 litres'],a:2,e:'1.5 × 4 = 6.0, so 4 bottles hold 6 litres.'},
+
+ {t:4,q:'Write 0.35 as a percentage.',o:['3.5%','35%','0.35%','350%'],a:1,e:'Multiply by 100 to change a decimal to a percentage: 0.35 × 100 = 35%.'},
+ {t:4,q:'Write [3/4] as a percentage.',o:['34%','43%','70%','75%'],a:3,e:'[3/4] = [75/100] (multiply top and bottom by 25), and [75/100] = 75%.'},
+ {t:4,q:'What is 10% of ₦2,500?',o:['₦25','₦250','₦1,000','₦2,490'],a:1,e:'10% means [1/10]. ₦2,500 ÷ 10 = ₦250.'},
+ {t:4,q:'What is 25% of 80?',o:['20','25','40','55'],a:0,e:'25% = [1/4]. 80 ÷ 4 = 20.'},
+ {t:4,q:'Which of these is the largest?',o:['0.45','[1/2]','40%','[3/10]'],a:1,e:'Change them all to decimals: 0.45, [1/2] = 0.5, 40% = 0.4, [3/10] = 0.3. The largest is [1/2].'},
+ {t:4,q:'A bag has 3 red beads and 5 blue beads. What fraction of the beads are red?',o:['[3/5]','[3/8]','[5/8]','[5/3]'],a:1,e:'There are 3 + 5 = 8 beads altogether and 3 are red, so [3/8] are red. The ratio red : blue is 3 : 5, which is not the same as the fraction.'},
+ {t:4,q:'Write the ratio 12 : 18 in its simplest form.',o:['6 : 9','4 : 6','3 : 2','2 : 3'],a:3,e:'Divide both parts by the HCF, 6: 12 ÷ 6 = 2 and 18 ÷ 6 = 3, giving 2 : 3.'},
+ {t:4,q:'Ada and Bisi share 20 sweets in the ratio 1 : 3. How many sweets does Bisi get?',o:['5','10','12','15'],a:3,e:'1 + 3 = 4 parts. 20 ÷ 4 = 5 sweets in each part. Bisi gets 3 parts: 3 × 5 = 15.'}
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fr = s => s.replace(/\[(?:(\d+) )?([^\[\]\/]+)\/([^\[\]\/]+)\]/g, (m,w,n,d) => {
+  const f = `<span class="fr"><b>${n}</b><b>${d}</b></span>`;
+  return w ? `<span class="mx">${w}${f}</span>` : f;
+});
+const plain = s => s.replace(/<[^>]+>/g,'').replace(/\[(?:(\d+) )?([^\[\]\/]+)\/([^\[\]\/]+)\]/g,(m,w,n,d)=>(w?w+' ':'')+n+'/'+d);
+const L = 'ABCD';
+const shuffle = a => { const b=a.slice(); for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];} return b; };
+const fmtT = s => { s=Math.max(0,Math.round(s)); const m=Math.floor(s/60), r=s%60; return m+':'+String(r).padStart(2,'0'); };
+
+let S = null, tick = null, filter = 'all';
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const load = () => { try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } };
+
+$('iCount').textContent = Q.length;
+$('iTime').textContent = !TIME_MIN ? 'no time limit' : TIME_MIN%60===0 ? (TIME_MIN/60)+' hour'+(TIME_MIN>60?'s':'') : TIME_MIN+' minutes';
+$('tBlue').innerHTML = TOPICS.map((t,i)=>{ const qs=Q.map((q,k)=>q.t===i?k+1:0).filter(Boolean); return `<span class="chip">${esc(t.n)}: ${qs.length} questions (Q${qs[0]} to Q${qs[qs.length-1]})</span>`; }).join('');
+
+function show(v){ ['vStart','vTest','vRep','vTeach'].forEach(x=>$(x).classList.toggle('hide',x!==v)); $('hdr').classList.toggle('hide',v!=='vStart'); $('foot').classList.toggle('hide',v!=='vStart'); window.scrollTo(0,0); }
+
+/* ---------- results service (Google Sheet) ---------- */
+const sleep = ms => new Promise(f=>setTimeout(f,ms));
+const SHARED = /[?&]shared\b/.test(location.search);   // add ?shared to the link on a computer pupils take turns on
+async function api(body){
+  if(!/^https:\/\/script\.google\.com\//.test(API_URL)) throw new Error('setup');
+  const ctl = new AbortController(), t = setTimeout(()=>ctl.abort(), 30000);
+  try{
+    const r = await fetch(API_URL, {method:'POST', body:JSON.stringify(body), signal:ctl.signal});
+    return await r.json();
+  }finally{ clearTimeout(t); }
+}
+const NET = 'Could not reach the school results service. Check the internet and try again.';
+const SETUP = 'This test is not connected to the results sheet yet. Teacher: paste the web app address into API_URL.';
+
+async function begin(name, cls){
+  $('bStart').disabled = true; $('startErr').textContent = 'Starting your test...';
+  const fail = m => { $('startErr').textContent = m; $('bStart').disabled = false; };
+  const qo = SHUFFLE_QUESTIONS ? shuffle(Q.map((_,i)=>i)) : Q.map((_,i)=>i);
+  const oo = Q.map(q=>SHUFFLE_OPTIONS?shuffle([0,1,2,3]):[0,1,2,3]);
+  const start = Date.now(), end = TIME_MIN ? start+TIME_MIN*60000 : 0;
+  let res;
+  try{ res = await api({action:'start', name, cls, qo, oo:oo.map(a=>a.join('')), start, end}); }
+  catch(e){ return fail(e.message==='setup' ? SETUP : NET); }
+  if(!res || !res.ok) return fail(res && res.taken ? `${name} (${cls}) has already taken this test. Only your teacher can allow a retake.` : (res && res.error) || NET);
+  if(res.resume && res.resume.qo){
+    S = fromDoc(res.key, res.resume); S.name = name; S.cls = cls;   // started earlier: carry on with the time left
+  } else {
+    S = {id:res.key, name, cls, qo, oo, ans:Q.map(()=>null), fl:Q.map(()=>false), cur:0, start, end, done:null};
+  }
+  S.kiosk = SHARED;
+  $('startErr').textContent = ''; save();
+  if(S.end && Date.now() >= S.end){ S.done = S.end; S.auto = true; save(); RV = S; report(false); saveResult(); }
+  else runTest();
+}
+const decOO = a => Array.isArray(a)&&a.length===Q.length ? a.map(x=>typeof x==='string'?x.split('').map(Number):x) : null;
+function fromDoc(id, d){
+  const oo = decOO(d.oo);
+  return {id, name:String(d.name||''), cls:String(d.cls||''),
+    qo: Array.isArray(d.qo)&&d.qo.length===Q.length ? d.qo : Q.map((_,i)=>i),
+    oo: oo && oo.every(a=>Array.isArray(a)&&a.length===4) ? oo : Q.map(()=>[0,1,2,3]),
+    ans: Array.isArray(d.ans)&&d.ans.length===Q.length ? d.ans.map(a=>Number.isInteger(a)&&a>=0&&a<4?a:null) : Q.map(()=>null),
+    fl:Q.map(()=>false), cur:0, start:+d.start||Date.now(), end:+d.end||0, done:d.status==='done'?(+d.done||Date.now()):null, auto:!!d.auto};
+}
+
+function runTest(){
+  show('vTest');
+  $('tWho').textContent = S.name + (S.cls ? ', ' + S.cls : '');
+  renderQ(); startTimer();
+}
+
+function startTimer(){
+  clearInterval(tick);
+  if(!S.end){ $('tTimer').textContent = 'No time limit'; return; }
+  const step = () => {
+    const left = (S.end - Date.now())/1000;
+    $('tTimer').textContent = 'Time left ' + fmtT(left);
+    $('tTimer').classList.toggle('low', left <= 300);
+    if(left <= 0){ clearInterval(tick); finish(true); }
+  };
+  step(); tick = setInterval(step, 1000);
+}
+
+function renderQ(){
+  const p = S.cur, qi = S.qo[p], q = Q[qi];
+  $('qNum').textContent = `Question ${p+1} of ${Q.length}`;
+  $('qStem').innerHTML = fr(q.q);
+  $('qOpts').innerHTML = S.oo[qi].map((oi,k)=>`<button type="button" class="opt${S.ans[qi]===oi?' sel':''}" data-o="${oi}" aria-pressed="${S.ans[qi]===oi}"><span class="bub">${L[k]}</span><span>${fr(q.o[oi])}</span></button>`).join('');
+  $('bPrev').disabled = p===0;
+  $('bNext').textContent = p===Q.length-1 ? 'Review and submit' : 'Next';
+  $('bFlag').classList.toggle('on', S.fl[qi]);
+  $('bFlag').textContent = S.fl[qi] ? 'Flagged' : 'Flag';
+  renderSheet();
+}
+
+function renderSheet(){
+  let html = '', last = -1;
+  S.qo.forEach((qi,p)=>{
+    if(p===0) html+='<div class="grid">';
+    html += `<button type="button" class="cell${S.ans[qi]!==null?' ans':''}${S.fl[qi]?' fl':''}${p===S.cur?' cur':''}" data-p="${p}" aria-label="Question ${p+1}${S.ans[qi]!==null?', answered':''}${S.fl[qi]?', flagged':''}">${p+1}</button>`;
+  });
+  $('sheet').innerHTML = html + '</div>';
+  const n = S.ans.filter(a=>a!==null).length;
+  $('tProg').textContent = `${n} of ${Q.length} answered`;
+}
+
+function go(p){ S.cur = Math.max(0,Math.min(Q.length-1,p)); save(); renderQ(); $('qStem').scrollIntoView({block:'nearest'}); }
+
+function askSubmit(){
+  const blank = S.ans.filter(a=>a===null).length, fl = S.fl.filter(Boolean).length;
+  let t = blank ? `You have ${blank} unanswered question${blank>1?'s':''}. ` : 'You have answered every question. ';
+  if(fl) t += `${fl} question${fl>1?'s are':' is'} still flagged. `;
+  t += 'You cannot change your answers after you submit.';
+  $('mText').textContent = t;
+  $('mConfirm').classList.remove('hide'); $('mBack').focus();
+}
+
+function finish(auto){
+  clearInterval(tick);
+  $('mConfirm').classList.add('hide');
+  S.done = Date.now(); S.auto = !!auto; save(); RV = S; report(false); saveResult();
+}
+
+function grade(p){
+  if(p>=80) return ['Excellent','Outstanding work. You have mastered these topics.'];
+  if(p>=70) return ['Very good','Strong work. A little more practice on the topics below will make it excellent.'];
+  if(p>=60) return ['Good','A good effort. Look carefully at the questions you missed.'];
+  if(p>=50) return ['Fair','You know some of this well. Practise the weaker topics below.'];
+  return ['Needs more practice','Go through each explanation below with your teacher and practise the weaker topics.'];
+}
+
+function results(r){
+  const per = TOPICS.map(()=>({r:0,n:0}));
+  let score = 0;
+  Q.forEach((q,i)=>{ per[q.t].n++; if(r.ans[i]===q.a){ per[q.t].r++; score++; } });
+  return {per, score, pct: Math.round(score/Q.length*100)};
+}
+const usedSec = r => Math.max(0, Math.min((r.done - r.start)/1000, r.end ? (r.end - r.start)/1000 : Infinity));
+
+/* RV is the attempt shown in the report: the pupil's own, or one the teacher opened */
+let RV = null, teacherMode = false;
+
+function report(asTeacher){
+  teacherMode = !!asTeacher;
+  show('vRep');
+  const r = RV, {per, score, pct} = results(r), [g, msg] = grade(pct);
+  const blank = r.ans.filter(a=>a===null).length;
+  $('rRing').style.setProperty('--p', pct);
+  $('rScore').textContent = score;
+  $('rOut').textContent = `out of ${Q.length}`;
+  $('rTitle').textContent = `${r.name}: ${pct}%, ${g}`;
+  $('rLine').textContent = msg;
+  const d = new Date(r.done);
+  $('rFacts').innerHTML = [
+    ['Class', r.cls || 'Not given'],
+    ['Correct', score], ['Wrong', Q.length-score-blank], ['Not answered', blank],
+    ['Time used', fmtT(usedSec(r))+(r.auto?' (time up)':'')],
+    ['Submitted', d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+', '+d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'})]
+  ].map(([k,v])=>`<div><small>${k}</small><b>${esc(v)}</b></div>`).join('');
+
+  $('rTopics').innerHTML = per.map((p,i)=>{
+    const tp = Math.round(p.r/p.n*100);
+    return `<div class="trow"><div>${esc(TOPICS[i].n)}<small>${tp>=75?'Secure':tp>=50?'Developing':'Needs practice'}</small></div><div class="track"><i class="${tp<50?'w':''}" style="width:${tp}%"></i></div><b>${p.r} / ${p.n}</b></div>`;
+  }).join('');
+  const weak = per.map((p,i)=>({i,f:p.r/p.n})).filter(x=>x.f<0.75).sort((a,b)=>a.f-b.f);
+  $('rAdvice').textContent = weak.length
+    ? 'Practise next: ' + weak.map(w=>`${TOPICS[w.i].n} (${TOPICS[w.i].a})`).join('; ') + '.'
+    : 'Every topic is secure. Well done!';
+  filter = 'all'; [...$('rTabs').children].forEach((x,i)=>x.classList.toggle('on',i===0));
+  $('saveRow').classList.toggle('hide',teacherMode);
+  $('bBack').classList.toggle('hide',!teacherMode);
+  $('bDel').classList.toggle('hide',!teacherMode || !!r.archived);
+  $('bNew').classList.toggle('hide',teacherMode || !r.kiosk);
+  $('bPdf').classList.toggle('hide',!teacherMode);
+  $('copyMsg').textContent = '';
+  renderList();
+}
+
+function renderList(){
+  const r = RV;
+  $('rList').innerHTML = r.qo.map((qi,p)=>{
+    const q = Q[qi], a = r.ans[qi], ok = a===q.a;
+    if(filter==='r' && !ok) return ''; if(filter==='x' && ok) return '';
+    const opts = r.oo[qi].map((oi,k)=>{
+      const c = oi===q.a, w = oi===a && !ok;
+      return `<li class="${c?'c':w?'w':''}">${L[k]}. ${fr(q.o[oi])}${c?'<em>Correct answer</em>':''}${w?'<em>'+(teacherMode?'Pupil\'s answer':'Your answer')+'</em>':''}</li>`;
+    }).join('');
+    return `<article class="rq ${ok?'r':'x'}"><div class="qhead"><span class="qnum">Question ${p+1}</span><span><span class="chip">${esc(TOPICS[q.t].n)}</span> <span class="tag ${ok?'r':'x'}">${ok?'Correct':a===null?'Not answered':'Wrong'}</span></span></div>
+      <div class="stem">${fr(q.q)}</div><ul>${opts}</ul><p class="ex"><b>How to solve it:</b> ${fr(q.e)}</p></article>`;
+  }).join('') || '<p class="note">No questions in this view.</p>';
+}
+
+function summary(r){
+  const {per, score, pct} = results(r);
+  const lines = [`${SCHOOL}`, `Mathematics: 1st Term Assessment, Section A (MCQ)`, `Pupil: ${r.name}`, `Class: ${r.cls||'-'}`, `Score: ${score}/${Q.length} (${pct}%), ${grade(pct)[0]}`, `Submitted: ${new Date(r.done).toLocaleString()}`, '', 'By topic:'];
+  per.forEach((p,i)=>lines.push(`  ${TOPICS[i].n}: ${p.r}/${p.n}`));
+  lines.push('', 'Answers (pupil / correct):');
+  r.qo.forEach((qi,p)=>{
+    const q=Q[qi], pos=o=>L[r.oo[qi].indexOf(o)];
+    lines.push(`  Q${p+1}: ${r.ans[qi]===null?'-':pos(r.ans[qi])} / ${pos(q.a)} ${r.ans[qi]===q.a?'✓':'✗'}  ${plain(q.o[q.a])}`);
+  });
+  return lines.join('\n');
+}
+
+
+async function saveResult(){
+  if(!S || !S.done || S.saved) { if(S&&S.saved) $('saveMsg').textContent='Your result has been sent to your teacher.'; return; }
+  $('saveMsg').textContent = 'Sending your result to your teacher...'; $('bRetry').classList.add('hide');
+  const {per, score, pct} = results(S);
+  const body = {action:'submit', name:S.name, cls:S.cls||'', score, total:Q.length, pct, grade:grade(pct)[0], per:per.map(p=>p.r),
+    ans:S.ans, oo:S.oo.map(a=>a.join('')), qo:S.qo, start:S.start, end:S.end||0, done:S.done, auto:!!S.auto, used:Math.round(usedSec(S)),
+    summary:summary(S), page:location.origin+location.pathname};
+  let res = null;
+  for(let i=0;i<3 && !(res&&res.ok);i++){
+    try{ res = await api(body); }catch(e){ res = null; }
+    if(!(res&&res.ok)) await sleep(2000*(i+1));
+  }
+  if(!(res&&res.ok)){ $('saveMsg').textContent = 'Your result could not be sent yet. Keep this page open, check the internet and click Try again.'; $('bRetry').classList.remove('hide'); return; }
+  S.saved = true; save();
+  $('saveMsg').textContent = 'Your result has been sent to your teacher.';
+}
+
+/* ---------- teacher page ---------- */
+let rows = [], live = [], arch = [], poll = null;
+const TSHORT = ['Factors','Multiples','Fractions','Decimals','% and ratio'];
+const getPin = () => { try{ return sessionStorage.getItem('tds-pin')||''; }catch(e){ return ''; } };
+function openTeacher(){
+  clearInterval(tick);
+  show('vTeach'); $('tGate').classList.remove('hide'); $('tBody').classList.add('hide');
+  $('gPin2Row').classList.add('hide'); $('gForm').classList.remove('hide');
+  $('gBtn').textContent = 'Open results';
+  $('gMsg').textContent = 'Enter the teacher PIN to see the results.';
+  if(getPin()) return startTeacher();
+  $('gPin').focus();
+}
+$('tGate').onsubmit = async e=>{
+  e.preventDefault();
+  const p = $('gPin').value.trim(); if(!p){ $('gErr').textContent='Type the PIN.'; return; }
+  $('gErr').textContent = 'Checking...';
+  let res; try{ res = await api({action:'list', pin:p}); }catch(err){ $('gErr').textContent = err.message==='setup' ? SETUP : NET; return; }
+  if(!res || !res.ok){ $('gErr').textContent = res && res.badPin ? 'That PIN is not right.' : (res && res.error) || NET; return; }
+  try{ sessionStorage.setItem('tds-pin', p); }catch(err){}
+  $('gErr').textContent = ''; $('gPin').value = '';
+  startTeacher(res);
+};
+async function loadTeacher(first){
+  let res; try{ res = await api({action:'list', pin:getPin()}); }catch(e){ res = null; }
+  if(res && res.badPin){ try{ sessionStorage.removeItem('tds-pin'); }catch(e){} return openTeacher(); }
+  if(!res || !res.ok){ $('tStatus').textContent = 'Could not refresh the results. Trying again shortly.'; return; }
+  setRows(res);
+  $('tStatus').textContent = 'Updated ' + new Date().toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit'}) + '. New results appear automatically every 20 seconds.';
+}
+function setRows(res){
+  const all = res.results || [];
+  rows = all.filter(d=>d.status==='done').map(d=>clean(d.key, d)).filter(Boolean);
+  live = all.filter(d=>d.status==='started').map(d=>({id:d.key, name:String(d.name||'Unnamed'), cls:String(d.cls||''), start:+d.start||0, end:+d.end||0}));
+  arch = (res.archive||[]).map(d=>{ const r = clean(d.key, Object.assign({}, d, {status:'done'})); if(r) r.archived = +d.archived||1; return r; }).filter(Boolean).sort((a,b)=>b.done-a.done);
+  renderTeacher();
+}
+function startTeacher(res){
+  $('tGate').classList.add('hide'); $('tBody').classList.remove('hide');
+  if(res) setRows(res); else { $('tStatus').textContent = 'Loading results...'; renderTeacher(); }
+  loadTeacher();
+  clearInterval(poll);
+  poll = setInterval(()=>{ if(location.hash!=='#teacher'){ clearInterval(poll); return; } if(!document.hidden && $('tBody').offsetParent) loadTeacher(); }, 20000);
+}
+function clean(id, d){
+  if(!d || !Array.isArray(d.ans) || d.ans.length!==Q.length) return null;
+  const r = fromDoc(id, Object.assign({}, d, {status:'done'})); r.name = r.name || 'Unnamed'; r.done = +d.done||0;
+  const x = results(r); r.score=x.score; r.pct=x.pct; r.per=x.per; return r;
+}
+async function allowRetake(id){
+  const res = await api({action:'retake', pin:getPin(), key:id});
+  if(!res || !res.ok) throw 0;
+  await loadTeacher();
+}
+function dlFile(name, blob){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 10000);
+}
+function view(){
+  const c = $('fCls').value, q = $('fName').value.trim().toLowerCase(), s = $('fSort').value;
+  const v = rows.filter(r=>(!c||r.cls===c) && (!q||r.name.toLowerCase().includes(q)));
+  const cmp = {new:(a,b)=>b.done-a.done, name:(a,b)=>a.name.localeCompare(b.name), hi:(a,b)=>b.score-a.score||a.name.localeCompare(b.name), lo:(a,b)=>a.score-b.score||a.name.localeCompare(b.name)}[s];
+  return v.sort(cmp);
+}
+function renderTeacher(){
+  const cls = [...new Set(rows.map(r=>r.cls).filter(Boolean))].sort();
+  const cur = $('fCls').value;
+  $('fCls').innerHTML = '<option value="">All classes</option>' + cls.map(c=>`<option${c===cur?' selected':''}>${esc(c)}</option>`).join('');
+  const v = view(), n = v.length;
+  const avg = n ? Math.round(v.reduce((s,r)=>s+r.pct,0)/n) : 0;
+  const pass = n ? Math.round(v.filter(r=>r.pct>=50).length/n*100) : 0;
+  $('tStats').innerHTML = [['Pupils', n], ['Class average', n?avg+'%':'-'], ['Highest', n?Math.max(...v.map(r=>r.score))+' / '+Q.length:'-'], ['Lowest', n?Math.min(...v.map(r=>r.score))+' / '+Q.length:'-'], ['Scored 50% or more', n?pass+'%':'-']]
+    .map(([k,x])=>`<div><small>${k}</small><b>${esc(x)}</b></div>`).join('');
+  $('tTable').innerHTML = n ? `<table><thead><tr><th>Pupil</th><th>Class</th><th class="n">Score</th><th class="n">%</th><th>Grade</th>${TSHORT.map((t,i)=>`<th class="n">${t}<br><small>out of ${Q.filter(q=>q.t===i).length}</small></th>`).join('')}<th class="n">Time</th><th>Submitted</th></tr></thead><tbody>${
+    v.map(r=>`<tr data-id="${esc(r.id)}" tabindex="0"><td><b>${esc(r.name)}</b></td><td>${esc(r.cls||'-')}</td><td class="n">${r.score}</td><td class="n">${r.pct}%</td><td>${grade(r.pct)[0]}</td>${r.per.map(p=>`<td class="n${p.r/p.n<0.5?' lo':''}">${p.r}</td>`).join('')}<td class="n">${fmtT(usedSec(r))}</td><td class="nw">${new Date(r.done).toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td></tr>`).join('')
+  }</tbody></table>` : `<p class="note">${rows.length?'No pupils match these filters.':'No results yet. They will appear here as soon as pupils submit the test.'}</p>`;
+  $('tLiveP').classList.toggle('hide', !live.length);
+  $('tLive').innerHTML = live.length ? `<table><thead><tr><th>Pupil</th><th>Class</th><th>Started</th><th>Time ends</th><th></th></tr></thead><tbody>${
+    live.slice().sort((a,b)=>b.start-a.start).map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.cls||'-')}</td><td class="nw">${new Date(p.start).toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td class="nw">${p.end?new Date(p.end).toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'}):'-'}</td><td><button class="btn" type="button" data-restart="${esc(p.id)}">Let them restart</button></td></tr>`).join('')
+  }</tbody></table>` : '';
+  $('tArchP').classList.toggle('hide', !arch.length);
+  $('tArch').innerHTML = arch.length ? `<table><thead><tr><th>Pupil</th><th>Class</th><th class="n">Score</th><th class="n">%</th><th>Submitted</th><th>Retake allowed</th></tr></thead><tbody>${
+    arch.map(r=>`<tr data-aid="${esc(r.id)}" tabindex="0"><td><b>${esc(r.name)}</b></td><td>${esc(r.cls||'-')}</td><td class="n">${r.score}</td><td class="n">${r.pct}%</td><td class="nw">${new Date(r.done).toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td class="nw">${r.archived?new Date(r.archived).toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'-'}</td></tr>`).join('')
+  }</tbody></table>` : '';
+  // topic averages
+  $('tTopics').innerHTML = TOPICS.map((t,i)=>{
+    const tot = Q.filter(q=>q.t===i).length, a = n ? v.reduce((s,r)=>s+r.per[i].r,0)/n : 0, tp = Math.round(a/tot*100);
+    return `<div class="trow"><div>${esc(t.n)}<small>Average ${a.toFixed(1)} of ${tot}</small></div><div class="track"><i class="${tp<50?'w':''}" style="width:${tp}%"></i></div><b>${n?tp+'%':'-'}</b></div>`;
+  }).join('');
+  // item analysis
+  const items = Q.map((q,i)=>{
+    const cnt=[0,0,0,0]; let blank=0; v.forEach(r=>{ const a=r.ans[i]; if(a===null) blank++; else cnt[a]++; });
+    const wrong = cnt.map((c,k)=>({c,k})).filter(x=>x.k!==q.a).sort((a,b)=>b.c-a.c)[0];
+    return {i, q, pc: n?Math.round(cnt[q.a]/n*100):0, wrong, blank};
+  });
+  const hard = n ? items.slice().sort((a,b)=>a.pc-b.pc).slice(0,5) : [];
+  $('tHard').textContent = n ? 'Hardest questions for this group: ' + hard.map(h=>`Q${h.i+1} (${h.pc}% correct)`).join(', ') + '. Reteach these first.' : '';
+  $('tItems').innerHTML = items.map(it=>`<div class="irow"><b>Q${it.i+1}</b><div><div class="istem">${fr(it.q.q)}</div><small>${esc(TOPICS[it.q.t].n)}. Answer: ${fr(it.q.o[it.q.a])}${n&&it.wrong.c?`. Most common wrong answer: ${fr(it.q.o[it.wrong.k])} (${it.wrong.c} pupil${it.wrong.c>1?'s':''})`:''}${it.blank?`. Left blank by ${it.blank}`:''}</small></div><div class="track"><i class="${it.pc<50?'w':''}" style="width:${it.pc}%"></i></div><b class="pc">${n?it.pc+'%':'-'}</b></div>`).join('');
+}
+function csv(){
+  const head = ['Pupil','Class','Score','Out of','Percent','Grade',...TOPICS.map(t=>t.n),'Time used','Submitted',...Q.map((_,i)=>'Q'+(i+1))];
+  const cell = x => { const s=String(x); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; };
+  const lines = [head, ...view().map(r=>[r.name, r.cls, r.score, Q.length, r.pct, grade(r.pct)[0], ...r.per.map(p=>p.r), fmtT(usedSec(r)), new Date(r.done).toLocaleString(),
+    ...Q.map((q,i)=>r.ans[i]===null?'-':(r.ans[i]===q.a?'1':'0'))])];
+  return lines.map(l=>l.map(cell).join(',')).join('\n');
+}
+
+/* ---------- PDF reports (teacher) ---------- */
+let pdfLib = null, logoData = null;
+function loadPdfLib(){
+  if(!pdfLib) pdfLib = new Promise((ok, no)=>{
+    if(window.jspdf) return ok(window.jspdf.jsPDF);
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+    s.onload = ()=> window.jspdf ? ok(window.jspdf.jsPDF) : no(); s.onerror = ()=>{ pdfLib = null; no(); };
+    document.head.appendChild(s);
+  });
+  return pdfLib;
+}
+async function getLogo(){
+  if(logoData!==null) return logoData;
+  try{
+    const img = document.querySelector('img.logo'); if(!img.complete) await new Promise(f=>{ img.onload=f; img.onerror=f; });
+    const c = document.createElement('canvas'); c.width = c.height = 240;
+    c.getContext('2d').drawImage(img, 0, 0, 240, 240); logoData = c.toDataURL('image/png');
+  }catch(e){
+    try{ const b = await fetch('logo.png').then(r=>r.blob()); logoData = await new Promise(f=>{ const fr = new FileReader(); fr.onload = ()=>f(fr.result); fr.onerror = ()=>f(''); fr.readAsDataURL(b); }); }
+    catch(e2){ logoData = ''; }
+  }
+  return logoData;
+}
+/* standard PDF fonts only cover Latin-1 */
+const pt = s => plain(String(s)).replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/₦/g,'N').replace(/[−–—]/g,'-').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[^\x09\x0a\x0d\x20-\x7e\xa0-\xff]/g,'?');
+function pdfPupil(doc, r, logo){
+  const W = 210, M = 16, CW = W - 2*M, BLUE = [0,131,199], INK = [17,26,58], MUTE = [86,96,134];
+  const {per, score, pct} = results(r), [g] = grade(pct), blank = r.ans.filter(a=>a===null).length;
+  let y = 0;
+  const need = h => { if(y + h > 284){ doc.addPage(); y = 16; } };
+  const text = (s, x, size, style, col, w) => { doc.setFont('helvetica', style||'normal'); doc.setFontSize(size); doc.setTextColor(...(col||INK)); const lines = doc.splitTextToSize(pt(s), w||CW); doc.text(lines, x, y); return lines.length * size * 0.42; };
+  // header band
+  doc.setFillColor(...BLUE); doc.rect(0, 0, W, 38, 'F');
+  if(logo){ doc.setFillColor(255,255,255); doc.circle(M+12, 19, 13, 'F'); try{ doc.addImage(logo, 'PNG', M, 7, 24, 24); }catch(e){} }
+  y = 16; text(SCHOOL, M+30, 18, 'bold', [255,255,255]);
+  y = 24; text('Mathematics: 1st Term Assessment, Section A', M+30, 11, 'normal', [255,255,255]);
+  y = 30; text('Pupil report', M+30, 11, 'normal', [255,255,255]);
+  // pupil line
+  y = 50; text(r.name, M, 18, 'bold');
+  y = 57; const d = new Date(r.done);
+  text(`Class: ${r.cls||'-'}    Submitted: ${d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})} ${d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'})}    Time used: ${fmtT(usedSec(r))}${r.auto?' (time up)':''}`, M, 10, 'normal', MUTE);
+  // score box
+  y = 63; doc.setFillColor(227,243,252); doc.roundedRect(M, y, CW, 22, 3, 3, 'F');
+  y = 77; text(`${score} / ${Q.length}`, M+6, 22, 'bold', BLUE);
+  y = 72; text(`${pct}%   ${g}`, M+52, 14, 'bold');
+  y = 79; text(`Correct ${score}    Wrong ${Q.length-score-blank}    Not answered ${blank}`, M+52, 10, 'normal', MUTE);
+  // topics
+  y = 96; text('Score by topic', M, 13, 'bold'); y += 6;
+  per.forEach((p,i)=>{
+    const tp = Math.round(p.r/p.n*100);
+    text(TOPICS[i].n, M, 10, 'normal', INK, 70);
+    doc.setFillColor(227,243,252); doc.roundedRect(M+76, y-3.2, 70, 4, 2, 2, 'F');
+    if(tp){ doc.setFillColor(...(tp<50?[212,109,11]:BLUE)); doc.roundedRect(M+76, y-3.2, 70*tp/100, 4, 2, 2, 'F'); }
+    text(`${p.r} / ${p.n}  ${tp>=75?'Secure':tp>=50?'Developing':'Needs practice'}`, M+150, 10, 'normal', INK, 40);
+    y += 7;
+  });
+  const weak = per.map((p,i)=>({i,f:p.r/p.n})).filter(x=>x.f<0.75).sort((a,b)=>a.f-b.f);
+  y += 2; y += text(weak.length ? 'Practise next: ' + weak.map(w=>`${TOPICS[w.i].n} (${TOPICS[w.i].a})`).join('; ') + '.' : 'Every topic is secure. Well done!', M, 10, 'italic', MUTE) + 4;
+  // questions
+  need(14); y += 2; text('Question by question', M, 13, 'bold'); y += 7;
+  r.qo.forEach((qi,p)=>{
+    const q = Q[qi], a = r.ans[qi], ok = a===q.a, pos = o => L[r.oo[qi].indexOf(o)];
+    doc.setFont('helvetica','normal'); doc.setFontSize(10);
+    const stem = doc.splitTextToSize(pt(q.q), CW-44);
+    doc.setFontSize(9); const exl = ok ? [] : doc.splitTextToSize(pt('How to solve it: ' + q.e), CW-12);
+    need(stem.length*4.6 + 12 + exl.length*4.2);
+    doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(...INK); doc.text(`Q${p+1}`, M, y);
+    doc.setTextColor(...(ok?[12,138,75]:[198,40,40])); doc.text(ok?'Correct':a===null?'Not answered':'Wrong', W-M, y, {align:'right'});
+    doc.setFont('helvetica','normal'); doc.setTextColor(...INK); doc.text(stem, M+12, y); y += stem.length*4.6;
+    const ans = a===null ? 'Answer: not answered' : `Answer given: ${pos(a)}. ${q.o[a]}`;
+    y += text(ok ? ans : `${ans}      Correct answer: ${pos(q.a)}. ${q.o[q.a]}`, M+12, 9.5, 'normal', ok?[12,138,75]:[198,40,40], CW-12) + 1;
+    if(exl.length){ doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(...MUTE); doc.text(exl, M+12, y); y += exl.length*4.2; }
+    doc.setDrawColor(207,215,243); doc.line(M, y, W-M, y); y += 5;
+  });
+}
+const fileSafe = s => pt(s).replace(/[^a-z0-9 _-]+/gi,'').trim().replace(/\s+/g,' ') || 'pupil';
+async function downloadPdf(list, filename, msgEl){
+  msgEl.textContent = 'Preparing the PDF...';
+  let J; try{ J = await loadPdfLib(); }catch(e){ msgEl.textContent = 'The PDF maker could not load. Check the internet and try again.'; return; }
+  const logo = await getLogo();
+  const doc = new J({unit:'mm', format:'a4'});
+  list.forEach((r,i)=>{ if(i) doc.addPage(); pdfPupil(doc, r, logo); });
+  const pages = doc.getNumberOfPages();
+  for(let i=1;i<=pages;i++){ doc.setPage(i); doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(140,148,180); doc.text(`${SCHOOL}  |  Page ${i} of ${pages}`, 105, 292, {align:'center'}); }
+  try{ dlFile(filename, doc.output('blob')); msgEl.textContent = 'PDF downloaded.'; }
+  catch(e){ msgEl.textContent = 'The PDF could not be saved. Try again.'; }
+}
+$('bPdf').onclick = ()=> downloadPdf([RV], `${fileSafe(RV.name)} - ${fileSafe(RV.cls)} - Maths 1st Term.pdf`, $('copyMsg'));
+$('bPdfAll').onclick = ()=>{
+  const v = view().slice().sort((a,b)=>a.cls.localeCompare(b.cls)||a.name.localeCompare(b.name));
+  if(!v.length){ $('csvMsg').textContent = 'No results to download yet.'; return; }
+  const c = $('fCls').value;
+  downloadPdf(v, `Maths 1st Term reports${c?' - '+fileSafe(c):''}.pdf`, $('csvMsg'));
+};
+
+/* events */
+$('fStart').addEventListener('submit', e=>{
+  e.preventDefault();
+  const n = $('inName').value.trim(), c = $('inClass').value.trim();
+  if(n.length<2){ $('startErr').textContent = 'Please type your full name.'; $('inName').focus(); return; }
+  if(!c){ $('startErr').textContent = 'Please type your class.'; $('inClass').focus(); return; }
+  $('startErr').textContent = ''; begin(n, c);
+});
+$('qOpts').addEventListener('click', e=>{
+  const b = e.target.closest('.opt'); if(!b) return;
+  S.ans[S.qo[S.cur]] = +b.dataset.o; save(); renderQ();
+});
+$('sheet').addEventListener('click', e=>{ const b=e.target.closest('.cell'); if(b) go(+b.dataset.p); });
+$('bPrev').onclick = ()=>go(S.cur-1);
+$('bNext').onclick = ()=> S.cur===Q.length-1 ? askSubmit() : go(S.cur+1);
+$('bFlag').onclick = ()=>{ const qi=S.qo[S.cur]; S.fl[qi]=!S.fl[qi]; save(); renderQ(); };
+$('bSubmit').onclick = askSubmit;
+$('mBack').onclick = ()=>$('mConfirm').classList.add('hide');
+$('mGo').onclick = ()=>finish(false);
+$('bRetry').onclick = saveResult;
+$('rTabs').addEventListener('click', e=>{
+  const b=e.target.closest('.btn'); if(!b) return; filter=b.dataset.f;
+  [...$('rTabs').children].forEach(x=>x.classList.toggle('on',x===b)); renderList();
+});
+$('bCopy').onclick = async ()=>{
+  try{ await navigator.clipboard.writeText(summary(RV)); $('copyMsg').textContent='Copied.'; }
+  catch(e){ $('copyMsg').textContent='Copying is blocked here.'; }
+};
+$('bBack').onclick = ()=>{ show('vTeach'); };
+let newArmed = false;
+$('bNew').onclick = ()=>{
+  if(!S || !S.saved){ $('copyMsg').textContent = 'This result has not reached the teacher yet. Click Try again at the top first.'; return; }
+  if(!newArmed){ newArmed = true; $('bNew').textContent = 'Click again to clear the screen'; setTimeout(()=>{ newArmed=false; $('bNew').textContent='Next pupil'; },5000); return; }
+  newArmed = false; $('bNew').textContent = 'Next pupil';
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  S = null; RV = null; $('inName').value = ''; $('inClass').value = ''; $('copyMsg').textContent = '';
+  pupilStart();
+};
+let delArmed = false;
+$('bDel').onclick = async ()=>{
+  if(!delArmed){ delArmed=true; $('bDel').textContent='Click again to allow '+RV.name+' a retake'; setTimeout(()=>{delArmed=false;$('bDel').textContent='Allow a retake';},5000); return; }
+  delArmed=false; $('bDel').textContent='Allow a retake';
+  try{ await allowRetake(RV.id); show('vTeach'); }
+  catch(e){ $('copyMsg').textContent='Could not allow a retake. Try again.'; }
+};
+$('tTable').addEventListener('click', e=>{ const tr=e.target.closest('tr[data-id]'); if(!tr) return; const r=rows.find(x=>x.id===tr.dataset.id); if(r){ RV=r; report(true); } });
+$('tTable').addEventListener('keydown', e=>{ if(e.key==='Enter') e.target.closest('tr[data-id]')?.click(); });
+$('tArch').addEventListener('click', e=>{ const tr=e.target.closest('tr[data-aid]'); if(!tr) return; const r=arch.find(x=>x.id===tr.dataset.aid); if(r){ RV=r; report(true); } });
+$('tArch').addEventListener('keydown', e=>{ if(e.key==='Enter') e.target.closest('tr[data-aid]')?.click(); });
+$('tLive').addEventListener('click', async e=>{
+  const b = e.target.closest('[data-restart]'); if(!b) return;
+  if(b.dataset.armed!=='1'){ b.dataset.armed='1'; b.textContent='Click again to confirm'; setTimeout(()=>{ if(b.isConnected){ b.dataset.armed=''; b.textContent='Let them restart'; } },5000); return; }
+  b.disabled = true; b.textContent = 'Working...';
+  try{ await allowRetake(b.dataset.restart); }catch(err){ b.disabled=false; b.textContent='Could not restart. Try again'; }
+});
+['fCls','fName','fSort'].forEach(id=>$(id).addEventListener('input', renderTeacher));
+$('bCsv').onclick = ()=>{
+  try{ dlFile('tds-year5-maths-1st-term-results.csv', new Blob(['﻿'+csv()], {type:'text/csv'})); $('csvMsg').textContent=''; }
+  catch(e){ $('csvMsg').textContent='Download was not possible here. Use Copy for spreadsheet instead.'; }
+};
+$('bCsvCopy').onclick = async ()=>{
+  try{ await navigator.clipboard.writeText(csv().replace(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/g,'\t')); $('csvMsg').textContent='Copied. Paste into Excel or Google Sheets.'; }
+  catch(e){ $('csvMsg').textContent='Copying is blocked here.'; }
+};
+$('bExit').onclick = ()=>{ try{sessionStorage.removeItem('tds-pin');}catch(e){} clearInterval(poll); location.hash=''; };
+document.addEventListener('keydown', e=>{
+  if($('vTest').classList.contains('hide') || !$('mConfirm').classList.contains('hide')) return;
+  if(e.target.matches('input')) return;
+  const k = e.key.toUpperCase();
+  if('ABCD'.includes(k) && k.length===1){ const qi=S.qo[S.cur]; S.ans[qi]=S.oo[qi][L.indexOf(k)]; save(); renderQ(); }
+  else if(e.key==='ArrowRight') go(S.cur+1);
+  else if(e.key==='ArrowLeft') go(S.cur-1);
+});
+
+/* routing and resume: this device remembers the pupil's attempt */
+function pupilStart(){
+  show('vStart');
+  if(SHARED) $('kNote').classList.remove('hide');
+  const prev = load();
+  if(prev && Array.isArray(prev.ans) && prev.ans.length===Q.length && prev.qo){
+    S = prev;
+    if(S.done){ RV = S; report(false); saveResult(); }
+    else if(S.end && Date.now() >= S.end){ S.done = S.end; S.auto = true; save(); RV = S; report(false); saveResult(); }
+    else runTest();
+    return;
+  }
+  S = null;
+  $('startErr').textContent = /^https:\/\/script\.google\.com\//.test(API_URL) ? '' : SETUP;
+  $('bStart').disabled = false;
+}
+function route(){ if(location.hash==='#teacher') openTeacher(); else { clearInterval(poll); pupilStart(); } }
+window.addEventListener('hashchange', route);
+route();
+}
+
+</script>
+</body>
+</html>
